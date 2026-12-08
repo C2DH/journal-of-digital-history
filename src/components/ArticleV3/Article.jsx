@@ -1,13 +1,8 @@
+import '../../styles/components/ArticleV3/Article.scss'
+import './Article.css'
+
 import React, { useEffect } from 'react'
 
-import ArticleCell from './ArticleCell'
-import ArticleCellObserver from './ArticleCellObserver'
-import ArticleLayers from './ArticleLayers'
-import ArticleNoteManager from './ArticleNoteManager'
-import ArticleScrollTo from './ArticleScrollTo'
-import { ArticleThebeProvider } from './ArticleThebeProvider'
-import ArticleToC from './ArticleToC'
-import { useExecutionScope } from './ExecutionScope'
 import {
   CellTypeCode,
   DisplayLayerSectionBibliography,
@@ -18,11 +13,16 @@ import { WithWindowSize } from '../../hooks/windowSize'
 import { useArticleStore } from '../../store'
 import ArticleBibliography from '../Article/ArticleBibliography'
 import ArticleHeader from '../Article/ArticleHeader'
-import Footer from '../Footer'
-
-import '../../styles/components/ArticleV3/Article.scss'
-import './Article.css'
 import ArticleHelmet from '../ArticleV2/ArticleHelmet'
+import Footer from '../Footer'
+import ArticleCell from './ArticleCell'
+import ArticleCellObserver from './ArticleCellObserver'
+import ArticleLayers from './ArticleLayers'
+import ArticleNoteManager from './ArticleNoteManager'
+import ArticleScrollTo from './ArticleScrollTo'
+import { ArticleThebeProvider } from './ArticleThebeProvider'
+import ArticleToC from './ArticleToC'
+import { useExecutionScope } from './ExecutionScope'
 
 const Article = ({
   url = '',
