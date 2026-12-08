@@ -15,6 +15,10 @@ $module: '.Article';
     text-wrap: wrap;
   }
 
+  .ArticleCellExplainer__messages code {
+    color: var(--hermeneutics);
+  }
+
   .btn {
     transition: all 0.5s;
   }
