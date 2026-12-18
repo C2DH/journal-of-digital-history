@@ -14,7 +14,7 @@ export const submissionFormSchema = {
         required: ['link', 'description'],
       },
       minItems: 0,
-      maxItems: 10,
+      maxItems: 25,
     },
     authors: {
       type: 'array',
@@ -81,7 +81,7 @@ export const submissionFormSchema = {
         required: ['firstname', 'lastname', 'affiliation', 'email', 'orcidUrl'],
       },
       minItems: 1,
-      maxItems: 10,
+      maxItems: 25,
       atLeastOneGithubId: true,
       onlyOnePrimaryContact: true,
       requireConfirmEmailForPrimaryContact: true,
