@@ -25,7 +25,7 @@ const DynamicForm = ({
   buttonLabel,
   fieldConfig,
   items = [],
-  maxItems = 10,
+  maxItems = 25,
   onChange,
   onAdd,
   onRemove,
