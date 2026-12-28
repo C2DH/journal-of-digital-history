@@ -85,6 +85,7 @@ export const submissionFormSchema = {
       atLeastOneGithubId: true,
       onlyOnePrimaryContact: true,
       requireConfirmEmailForPrimaryContact: true,
+      uniqueOrcidPerAuthor: true,
     },
     languagePreference: {
       type: 'string',

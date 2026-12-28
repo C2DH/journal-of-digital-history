@@ -44,6 +44,7 @@ const DynamicForm = ({
     errors,
     'requireConfirmEmailForPrimaryContact',
   )
+  const uniqueOrcidPerAuthor = findErrorByKeyword(errors, 'uniqueOrcidPerAuthor')
 
   const getError = (fieldname: string, isMissing: boolean, error?: string) => {
     switch (true) {
@@ -58,6 +59,9 @@ const DynamicForm = ({
 
       case fieldname === 'githubId' && !!confirmGithubError:
         return 'confirmInvalidGithub'
+
+      case fieldname === 'orcidUrl' && isMissing && !!uniqueOrcidPerAuthor:
+        return 'uniqueOrcidPerAuthor'
 
       case isMissing && !!error:
         return error
