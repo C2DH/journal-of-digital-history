@@ -21,7 +21,7 @@ export const socialMediaCampaign = {
     },
     tweets: {
       type: 'array',
-      items: { type: 'string', minLength: 1, maxLength: 300 },
+      items: { type: 'string', minLength: 1, maxLength: 250 },
       minItems: 1,
     },
     cover_url: { type: 'string', format: 'uri' },
