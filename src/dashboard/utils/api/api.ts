@@ -1,5 +1,6 @@
 import { DateTime } from 'luxon'
 
+import { SocialMediaCampaign } from '../../components/SocialSchedule/interface'
 import { APIResponse, Callforpaper } from '../types'
 import api from './headers'
 
@@ -200,11 +201,7 @@ const getCallforpaperWithDeadlineOpen = async (): Promise<Callforpaper[]> => {
  * @param body - Object containing repository URL, article URL, and schedule.
  * @returns A promise that resolves with the campaign creation response.
  */
-const postBlueskyCampaign = async (body: {
-  repository_url: string
-  article_url: string
-  schedule_main: string[]
-}) => {
+const postBlueskyCampaign = async (body: SocialMediaCampaign) => {
   console.info('POST [postBlueskyCampaign]')
 
   return api

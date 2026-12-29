@@ -108,7 +108,7 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
     }
   }
 
-  const handleChange = (value: string[]) => {
+  const handleSchedule = (value: string[]) => {
     setForm({
       ...(form || {}),
       schedule_main: value,
@@ -124,12 +124,16 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
     <form id="social-campaign-form" className="social-campaign-form" onSubmit={handleFormSubmit}>
       <div className="social-schedule-container">
         {' '}
+        <span>
+          Only fields indicated with <strong>*</strong> are mandatory. If{' '}
+          <strong>no schedule</strong> is specified it will be posted immediately.
+        </span>
         <FieldRow
           label={`${action}`}
           value={action === 'Bluesky' ? '@jdighist.bsky.social' : 'journalofdigitalhistory'}
         />
         <FieldRow
-          label="Tweet link"
+          label="Tweet link *"
           value={<LinkButton url={`http://github.com/jdh-observer/${pid}/blob/main/tweets.md`} />}
         />
         <FieldRow
@@ -139,7 +143,7 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
               action={action}
               frequency={frequency}
               numberTweets={tweets.length}
-              onChange={handleChange}
+              onChange={handleSchedule}
             />
           }
         />
@@ -150,19 +154,43 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
           />
         )}
         <FieldRow
-          label="Tweets"
+          label="Tweets *"
           value={<Tweets action={action} tweets={tweets} errors={errors} />}
         />
-        {
-          <div className="social-media-cover-container">
-            {' '}
-            {cover ? (
-              <img src={cover} alt="Social Media Cover" className="social-media-cover-image"></img>
-            ) : (
-              'No social cover image found.'
-            )}
-          </div>
-        }
+        <FieldRow
+          label="Cover *"
+          value={
+            <div className="social-media-cover-container">
+              {cover ? (
+                <div>
+                  <img
+                    src={cover}
+                    alt="Social Media Cover"
+                    className="social-media-cover-image"
+                  ></img>
+                </div>
+              ) : (
+                'No social cover image found.'
+              )}
+            </div>
+          }
+        />
+        {action === 'Bluesky' && (
+          <FieldRow
+            label="Abstract video"
+            value={
+              <input
+                className="input-abstract-video"
+                name="abstract-video-url"
+                placeholder="Give a url as https://vimeo.com/010101010/0000000"
+                onChange={(e) => {
+                  const videoUrl = e.target.value || ''
+                  setForm({ ...form, video_url: videoUrl })
+                }}
+              />
+            }
+          />
+        )}
       </div>
     </form>
   )
