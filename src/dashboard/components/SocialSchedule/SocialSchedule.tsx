@@ -44,7 +44,6 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
   const [form, setForm] = useState<SocialMediaCampaign>({
     repository_url: `https://github.com/jdh-observer/${pid}`,
     article_url: `https://journalofdigitalhistory.org/en/article/${pid}?${referrer(action, pid)}`,
-    schedule_main: [''],
   })
   const { closeModal } = useFormStore()
 
@@ -162,15 +161,13 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
           value={
             <div className="social-media-cover-container">
               {cover ? (
-                <div>
-                  <img
-                    src={cover}
-                    alt="Social Media Cover"
-                    className="social-media-cover-image"
-                  ></img>
-                </div>
+                <img
+                  src={cover}
+                  alt="Social Media Cover"
+                  className="social-media-cover-image"
+                ></img>
               ) : (
-                'No social cover image found.'
+                '⚠️ No social cover image found.'
               )}
             </div>
           }

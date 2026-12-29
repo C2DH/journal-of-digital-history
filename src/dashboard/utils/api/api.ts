@@ -222,11 +222,7 @@ const postBlueskyCampaign = async (body: SocialMediaCampaign) => {
  * @param body - Object containing repository URL, article URL, and schedule.
  * @returns A promise that resolves with the campaign creation response.
  */
-const postFacebookCampaign = async (body: {
-  repository_url: string
-  article_url: string
-  schedule_main: string[]
-}) => {
+const postFacebookCampaign = async (body: SocialMediaCampaign) => {
   console.info('POST [postFacebookCampaign]')
 
   return api

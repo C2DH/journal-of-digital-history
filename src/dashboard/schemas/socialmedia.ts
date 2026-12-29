@@ -5,8 +5,19 @@ export const socialMediaCampaign = {
     article_url: { type: 'string', format: 'uri' },
     schedule_main: {
       type: 'array',
-      items: { type: 'string', format: 'date-time' },
-      minItems: 1,
+      items: {
+        type: 'string',
+        oneOf: [
+          {
+            maxLength: 0,
+          },
+          {
+            format: 'date-time',
+            minLength: 1,
+          },
+        ],
+      },
+      minItems: 0,
     },
     tweets: {
       type: 'array',
@@ -16,6 +27,6 @@ export const socialMediaCampaign = {
     cover_url: { type: 'string', format: 'uri' },
     video_url: { type: 'string', format: 'uri' },
   },
-  required: ['repository_url', 'article_url', 'schedule_main', 'cover_url'],
+  required: ['repository_url', 'article_url', 'cover_url'],
   additionalProperties: false,
 }

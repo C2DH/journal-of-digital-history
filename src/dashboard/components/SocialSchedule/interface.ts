@@ -8,6 +8,6 @@ export type Frequency = { timeGap: string; timeUnit: string }
 export type SocialMediaCampaign = {
   repository_url: string
   article_url: string
-  schedule_main: string[]
+  schedule_main?: string[]
   video_url?: string
 }
