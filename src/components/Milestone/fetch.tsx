@@ -73,9 +73,10 @@ const useMilestoneFetch = () => {
       }
 
       if (statusGithub === StatusSuccess) {
-        json = JSON.parse(dataGithub.replace(/^```json\n/, '').replace(/\n```$/, ''))
+        json = JSON.parse(dataGithub.replace(/^\s*```(?:json)?\s*/i, '').replace(/\s*```\s*$/, ''))
       }
     } catch (e) {
+      console.error('[HomeMilestone.tsx]', e)
       return {
         parsedTimeline: null,
         timelineError: t('milestone.error.notValid'),
