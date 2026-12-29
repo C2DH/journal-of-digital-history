@@ -237,7 +237,8 @@
             "required": "ORCID is required",
             "minLength": "Must be at least 1 character",
             "maxLength": "Must be at most 100 characters",
-            "pattern": "Must be a valid ORCID URL as https://orcid.org/0000-0000-0000-0000"
+            "pattern": "Must be a valid ORCID URL as https://orcid.org/0000-0000-0000-0000",
+            "uniqueOrcidPerAuthor": "Each author should have their own ORCID."
           },
           "githubId": {
             "minLength": "Must be at least 1 character",

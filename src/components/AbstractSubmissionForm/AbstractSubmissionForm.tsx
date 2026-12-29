@@ -92,6 +92,18 @@ const AbstractSubmissionForm = ({ onErrorAPI }: AbstractSubmissionFormProps) => 
     },
     errors: false,
   })
+  ajv.addKeyword({
+    keyword: 'uniqueOrcidPerAuthor',
+    validate: function uniqueOrcidPerAuthor(schema, authors: FormData['authors']) {
+      if (!Array.isArray(authors)) return false
+
+      const orcids = authors.map((author) => author.orcidUrl?.trim().toLowerCase())
+      const orcidsSet = new Set(orcids)
+
+      return orcids.length == orcidsSet.size
+    },
+    errors: false,
+  })
 
   const validate = ajv.compile(submissionFormSchema)
 
