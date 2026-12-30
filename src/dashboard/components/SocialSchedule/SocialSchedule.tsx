@@ -5,7 +5,12 @@ import addFormats from 'ajv-formats'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Frequency, SocialMediaCampaign, SocialScheduleProps } from './interface'
+import {
+  FieldRowSocialMedia,
+  Frequency,
+  SocialMediaCampaign,
+  SocialScheduleProps,
+} from './interface'
 
 import { socialMediaCampaign } from '../../schemas/socialmedia'
 import { useFormStore } from '../../store'
@@ -18,6 +23,7 @@ import {
 import { notify } from '../../utils/helpers/notification'
 import { validateForm } from '../../utils/helpers/schema'
 import { cleanThreadContent } from '../../utils/helpers/tweet'
+import Blob from '../Blob/Blob'
 import LinkButton from '../Buttons/LinkButton/LinkButton'
 import { referrer } from './constant'
 import Schedule from './DatePicker/DatePicker'
@@ -27,10 +33,10 @@ import Tweets from './Tweets'
 const ajv = new Ajv({ allErrors: true })
 addFormats(ajv)
 
-const FieldRow = ({ label, value }: { label: string; value: React.ReactNode }) => (
-  <div className="fieldrow">
+const FieldRow = ({ label, value, error, warning }: FieldRowSocialMedia) => (
+  <div className={`fieldrow ${error ? 'fieldrow-error' : ''}`}>
     <span className="label">{label}</span>
-    <span className="value">{value}</span>
+    <span className="value">{error ? warning : value}</span>
   </div>
 )
 
@@ -38,6 +44,8 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
   const { t } = useTranslation()
   const pid = rowData?.row.abstract__pid || 'default-id'
 
+  const [isLoading, setIsLoading] = useState(true)
+  const [tweetFileExist, setTweetFileExist] = useState(false)
   const [tweets, setTweets] = useState<string[]>([])
   const [cover, setCover] = useState<string>('')
   const [frequency, setFrequency] = useState<Frequency>({ timeGap: '-', timeUnit: '-' })
@@ -63,6 +71,7 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
     const res = await getTweetContent(pid)
     const clean = cleanThreadContent(res?.content)
     setTweets(clean)
+    setTweetFileExist(true)
   }
 
   const getSocialMediaImage = async (pid: string) => {
@@ -115,25 +124,34 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
   }
 
   useEffect(() => {
-    getTweetFileContent(pid)
-    getSocialMediaImage(pid)
-  }, [])
+    // allSettled so one failing file doesn't hide the other
+    Promise.allSettled([getTweetFileContent(pid), getSocialMediaImage(pid)]).finally(() =>
+      setIsLoading(false),
+    )
+  }, [pid])
+
+  if (isLoading) {
+    return (
+      <div className="social-schedule-loading">
+        <Blob />
+      </div>
+    )
+  }
 
   return (
     <form id="social-campaign-form" className="social-campaign-form" onSubmit={handleFormSubmit}>
       <div className="social-schedule-container">
         {' '}
-        <span>
-          Only fields indicated with <strong>*</strong> are mandatory. If{' '}
-          <strong>no schedule</strong> is specified it will be posted immediately.
-        </span>
+        <span>{t('socialCampaign.description')}</span>
         <FieldRow
-          label={`${action}`}
+          label={`${action} account`}
           value={action === 'Bluesky' ? '@jdighist.bsky.social' : 'journalofdigitalhistory'}
         />
         <FieldRow
           label="Tweet link *"
           value={<LinkButton url={`http://github.com/jdh-observer/${pid}/blob/main/tweets.md`} />}
+          error={!tweetFileExist}
+          warning={t('socialCampaign.tweets.notExist')}
         />
         <FieldRow
           label="Time"
@@ -155,22 +173,16 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
         <FieldRow
           label="Tweets *"
           value={<Tweets action={action} tweets={tweets} errors={errors} />}
+          error={tweets.length === 0}
+          warning={t('socialCampaign.tweets.empty')}
         />
         <FieldRow
           label="Cover *"
           value={
-            <div className="social-media-cover-container">
-              {cover ? (
-                <img
-                  src={cover}
-                  alt="Social Media Cover"
-                  className="social-media-cover-image"
-                ></img>
-              ) : (
-                '⚠️ No social cover image found.'
-              )}
-            </div>
+            <img src={cover} alt="Social Media Cover" className="social-media-cover-image"></img>
           }
+          error={!cover}
+          warning={t('socialCampaign.cover.notFound')}
         />
         {action === 'Bluesky' && (
           <FieldRow

@@ -8,6 +8,9 @@
   display: flex;
   align-items: top;
 }
+.fieldrow-error {
+  color: var(--color-error);
+}
 
 .fieldrow > .label {
   font-weight: 800;
@@ -72,7 +75,7 @@ textarea {
   border: none;
 
   height: var(--space-size-5);
-  width: 50%;
+  width: 70%;
 
   font-size: medium;
   font-family: 'DM Sans', sans-serif;

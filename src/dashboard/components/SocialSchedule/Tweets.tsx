@@ -14,14 +14,6 @@ const Tweets = ({ action, tweets, errors }) => {
     },
   }
 
-  if (tweets.length === 0) {
-    return (
-      <div style={{ justifyContent: 'left' }} className="tweets-loading">
-        ⚠️ Tweets.md seems to fail to load.
-      </div>
-    )
-  }
-
   return (
     <div className="tweets-container">
       {action === 'Bluesky' &&

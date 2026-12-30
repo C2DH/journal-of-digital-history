@@ -230,15 +230,23 @@
   "Bluesky": "Plan Bluesky campaign",
   "Facebook": "Plan Facebook campaign",
   "socialCampaign": {
+    "description": "Only fields indicated with (*) are mandatory. If no schedule is specified it will be posted immediately.",
     "send": "Post",
     "api": {
       "success": "Campaign scheduled successfully!",
       "error": "Failed to schedule campaign."
     },
+    "tweets": {
+      "notExist": "tweets.md does not exist.",
+      "empty": "tweets.md is empty."
+    },
+    "cover": {
+      "notFound": "socialmediacover.png not found."
+    },
     "validation": {
       "error": {
         "message": "Form validation failed",
-        "submessage": "Check if everything is well formated."
+        "submessage": "Please check the required fields (*), the tweet length, and that tweets.md and the cover image were found."
       }
     }
   }
