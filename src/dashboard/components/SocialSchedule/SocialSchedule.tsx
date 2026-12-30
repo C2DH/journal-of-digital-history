@@ -191,10 +191,19 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
             <input
               className="input-abstract-video"
               name="abstract-video-url"
+              aria-label="Abstract video url"
               placeholder="Give a url as https://vimeo.com/010101010/0000000"
               onChange={(e) => {
-                const videoUrl = e.target.value || ''
-                setForm({ ...form, video_url: videoUrl })
+                const videoUrl = e.target.value
+                setForm((current) => {
+                  const next = { ...current }
+                  if (videoUrl) {
+                    next.video_url = videoUrl
+                  } else {
+                    delete next.video_url
+                  }
+                  return next
+                })
               }}
             />
           }
