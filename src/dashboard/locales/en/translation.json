@@ -230,18 +230,18 @@
   "Bluesky": "Plan Bluesky campaign",
   "Facebook": "Plan Facebook campaign",
   "socialCampaign": {
-    "description": "Only fields indicated with (*) are mandatory. If no schedule is specified it will be posted immediately.",
+    "description": "Fields marked with <strong>(*)</strong> are mandatory. <strong>Without a schedule</strong>, the campaign is posted immediately. Edit Tweets in <i>tweets.md</i> and <i>socialmediacover.png</i> on GitHub.",
     "send": "Post",
     "api": {
       "success": "Campaign scheduled successfully!",
       "error": "Failed to schedule campaign."
     },
     "tweets": {
-      "notExist": "tweets.md does not exist.",
-      "empty": "tweets.md is empty."
+      "notExist": "<i>tweets.md</i> does not exist.",
+      "empty": "<i>tweets.md</i> is empty."
     },
     "cover": {
-      "notFound": "socialmediacover.png not found."
+      "notFound": "<i>socialmediacover.png</i> not found."
     },
     "validation": {
       "error": {

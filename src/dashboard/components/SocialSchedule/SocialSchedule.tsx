@@ -2,6 +2,7 @@ import './SocialSchedule.css'
 
 import Ajv from 'ajv'
 import addFormats from 'ajv-formats'
+import parse from 'html-react-parser'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -142,7 +143,7 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
     <form id="social-campaign-form" className="social-campaign-form" onSubmit={handleFormSubmit}>
       <div className="social-schedule-container">
         {' '}
-        <span>{t('socialCampaign.description')}</span>
+        <span>{parse(t('socialCampaign.description'))}</span>
         <FieldRow
           label={`${action} account`}
           value={action === 'Bluesky' ? '@jdighist.bsky.social' : 'journalofdigitalhistory'}
@@ -151,7 +152,7 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
           label="Tweet link *"
           value={<LinkButton url={`http://github.com/jdh-observer/${pid}/blob/main/tweets.md`} />}
           error={!tweetFileExist}
-          warning={t('socialCampaign.tweets.notExist')}
+          warning={parse(t('socialCampaign.tweets.notExist'))}
         />
         <FieldRow
           label="Time"
@@ -174,7 +175,7 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
           label="Tweets *"
           value={<Tweets action={action} tweets={tweets} errors={errors} />}
           error={tweets.length === 0}
-          warning={t('socialCampaign.tweets.empty')}
+          warning={parse(t('socialCampaign.tweets.empty'))}
         />
         <FieldRow
           label="Cover *"
@@ -182,24 +183,22 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
             <img src={cover} alt="Social Media Cover" className="social-media-cover-image"></img>
           }
           error={!cover}
-          warning={t('socialCampaign.cover.notFound')}
+          warning={parse(t('socialCampaign.cover.notFound'))}
         />
-        {action === 'Bluesky' && (
-          <FieldRow
-            label="Abstract video"
-            value={
-              <input
-                className="input-abstract-video"
-                name="abstract-video-url"
-                placeholder="Give a url as https://vimeo.com/010101010/0000000"
-                onChange={(e) => {
-                  const videoUrl = e.target.value || ''
-                  setForm({ ...form, video_url: videoUrl })
-                }}
-              />
-            }
-          />
-        )}
+        <FieldRow
+          label="Abstract video"
+          value={
+            <input
+              className="input-abstract-video"
+              name="abstract-video-url"
+              placeholder="Give a url as https://vimeo.com/010101010/0000000"
+              onChange={(e) => {
+                const videoUrl = e.target.value || ''
+                setForm({ ...form, video_url: videoUrl })
+              }}
+            />
+          }
+        />
       </div>
     </form>
   )
