@@ -588,7 +588,6 @@ const useActionStore = create<ActionStore>((set, get) => ({
         case 'DESIGN_REVIEW':
           actions.push(modalAction('Copyediting', 'Send docx to copyeditor'))
           break
-        case 'SOCIAL_MEDIA':
         case 'PUBLISHED':
           actions.push(modalAction('Facebook'))
           actions.push(modalAction('Bluesky'))
