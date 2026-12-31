@@ -130,6 +130,7 @@
   },
   "error": {
     "general": "Error",
+    "section": "This section could not be loaded.",
     "invalidUser": "Invalid username or password"
   },
   "warning": {

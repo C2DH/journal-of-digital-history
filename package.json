@@ -93,6 +93,7 @@
     "react-copy-to-clipboard": "^5.0.4",
     "react-device-detect": "^1.14.0",
     "react-dom": "^19.1.0",
+    "react-error-boundary": "^6.1.7",
     "react-feather": "^2.0.9",
     "react-helmet": "^6.1.0",
     "react-i18next": "^15.4.1",

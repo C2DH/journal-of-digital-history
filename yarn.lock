@@ -13985,6 +13985,7 @@ __metadata:
     react-copy-to-clipboard: "npm:^5.0.4"
     react-device-detect: "npm:^1.14.0"
     react-dom: "npm:^19.1.0"
+    react-error-boundary: "npm:^6.1.7"
     react-feather: "npm:^2.0.9"
     react-helmet: "npm:^6.1.0"
     react-i18next: "npm:^15.4.1"
@@ -17185,6 +17186,19 @@ __metadata:
   peerDependencies:
     react: ^18.3.1
   checksum: 10c0/a752496c1941f958f2e8ac56239172296fcddce1365ce45222d04a1947e0cc5547df3e8447f855a81d6d39f008d7c32eab43db3712077f09e3f67c4874973e85
+  languageName: node
+  linkType: hard
+
+"react-error-boundary@npm:^6.1.7":
+  version: 6.1.7
+  resolution: "react-error-boundary@npm:6.1.7"
+  peerDependencies:
+    "@types/react": ^18.0.0 || ^19.0.0
+    react: ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/3ad8d6fc2e636a314f6540ecd93b15d58387e5fad330803c4f6b0e299a240afe308b3f3ab0b3770708ce8e662070276ad87e3f96dc9517eec9ddbd32423faca3
   languageName: node
   linkType: hard
 
