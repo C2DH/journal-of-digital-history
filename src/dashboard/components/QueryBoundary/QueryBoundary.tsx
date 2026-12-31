@@ -1,5 +1,5 @@
 import { QueryErrorResetBoundary } from '@tanstack/react-query'
-import { ReactNode } from 'react'
+import { ReactNode, Suspense } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 import { useTranslation } from 'react-i18next'
 
@@ -8,10 +8,11 @@ import SmallCard from '../SmallCard/SmallCard'
 
 interface QueryBoundaryProps {
   children: ReactNode
+  fallback: ReactNode
   className?: string
 }
 
-const QueryBoundary = ({ children, className = '' }: QueryBoundaryProps) => {
+const QueryBoundary = ({ children, fallback, className = '' }: QueryBoundaryProps) => {
   const { t } = useTranslation()
 
   return (
@@ -25,7 +26,7 @@ const QueryBoundary = ({ children, className = '' }: QueryBoundaryProps) => {
             </SmallCard>
           }
         >
-          {children}
+          <Suspense fallback={fallback}>{children}</Suspense>
         </ErrorBoundary>
       )}
     </QueryErrorResetBoundary>

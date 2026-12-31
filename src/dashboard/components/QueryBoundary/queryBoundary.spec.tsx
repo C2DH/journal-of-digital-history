@@ -1,6 +1,5 @@
 import { QueryClient, QueryClientProvider, useSuspenseQuery } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
-import { Suspense } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import QueryBoundary from './QueryBoundary'
@@ -21,14 +20,12 @@ const renderSections = () => {
 
   return render(
     <QueryClientProvider client={queryClient}>
-      <Suspense fallback={<p>loading</p>}>
-        <QueryBoundary className="failing-card">
-          <Section queryFn={failing} />
-        </QueryBoundary>
-        <QueryBoundary>
-          <Section queryFn={working} />
-        </QueryBoundary>
-      </Suspense>
+      <QueryBoundary className="failing-card" fallback={<p>loading failing</p>}>
+        <Section queryFn={failing} />
+      </QueryBoundary>
+      <QueryBoundary fallback={<p>loading working</p>}>
+        <Section queryFn={working} />
+      </QueryBoundary>
     </QueryClientProvider>,
   )
 }
@@ -40,6 +37,7 @@ describe('QueryBoundary', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     const { container } = renderSections()
 
+    expect(screen.getByText('loading working')).toBeInTheDocument()
     expect(await screen.findByText('error.section')).toBeInTheDocument()
     expect(screen.getByText('section ok')).toBeInTheDocument()
     expect(container.querySelector('.failing-card')).toBeTruthy()

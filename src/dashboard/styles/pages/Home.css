@@ -24,6 +24,13 @@ p {
   gap: var(--gap-size-2);
 }
 
+.home-counter-skeleton {
+  flex: 1;
+  min-width: 310px;
+  height: 122px;
+  border-radius: 16px;
+}
+
 .home-abstract-card {
   grid-area: a;
 }
