@@ -533,7 +533,7 @@ const useActionStore = create<ActionStore>((set, get) => ({
         }
         break
 
-      case 'Writing':
+      case 'Draft':
       case 'Technical_review':
       case 'Peer_review':
       case 'Copy_editing':
@@ -622,6 +622,7 @@ const useActionStore = create<ActionStore>((set, get) => ({
     })
 
     if (isArticle) {
+      actions.push(defaultAction('Draft', 'Writing'))
       actions.push(defaultAction('Technical_review', 'Technical review'))
       actions.push(defaultAction('Peer_review', 'Peer review'))
       actions.push(defaultAction('Copy_editing', 'Copy editing'))
