@@ -2,7 +2,6 @@ import { Textarea, Typography } from '@mui/joy'
 
 import { getErrorByField, getErrorByFieldAndByIndex } from '../../../logic/errors'
 import { socialMediaCampaign } from '../../schemas/socialmedia'
-import Loading from '../Loading/Loading'
 
 const Tweets = ({ action, tweets, errors }) => {
   const commonStyles = {
@@ -13,14 +12,6 @@ const Tweets = ({ action, tweets, errors }) => {
         display: 'none',
       },
     },
-  }
-
-  if (tweets.length === 0) {
-    return (
-      <div className="tweets-loading">
-        <Loading />
-      </div>
-    )
   }
 
   return (

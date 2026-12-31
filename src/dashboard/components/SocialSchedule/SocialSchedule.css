@@ -8,6 +8,9 @@
   display: flex;
   align-items: top;
 }
+.fieldrow-error {
+  color: var(--color-error);
+}
 
 .fieldrow > .label {
   font-weight: 800;
@@ -61,14 +64,28 @@ textarea {
   width: 50%;
 }
 
-.social-media-cover-container {
-  display: flex;
-  justify-content: center;
-}
-
 .social-media-cover-image {
   max-width: 50%;
   height: auto;
+}
+
+.input-abstract-video {
+  background-color: var(--color-accent-lighter);
+  border-radius: 16px;
+  border: none;
+
+  height: var(--space-size-5);
+  width: 70%;
+
+  font-size: medium;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--color-deep-blue);
+
+  padding: var(--space-size-1);
+  padding-left: var(--space-size-2);
+}
+.input-abstract-video:focus {
+  outline: 2px solid var(--color-accent);
 }
 
 .submit-button {

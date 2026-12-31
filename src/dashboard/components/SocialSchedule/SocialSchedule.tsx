@@ -2,10 +2,16 @@ import './SocialSchedule.css'
 
 import Ajv from 'ajv'
 import addFormats from 'ajv-formats'
+import parse from 'html-react-parser'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Frequency, SocialMediaCampaign, SocialScheduleProps } from './interface'
+import {
+  FieldRowSocialMedia,
+  Frequency,
+  SocialMediaCampaign,
+  SocialScheduleProps,
+} from './interface'
 
 import { socialMediaCampaign } from '../../schemas/socialmedia'
 import { useFormStore } from '../../store'
@@ -18,6 +24,7 @@ import {
 import { notify } from '../../utils/helpers/notification'
 import { validateForm } from '../../utils/helpers/schema'
 import { cleanThreadContent } from '../../utils/helpers/tweet'
+import Blob from '../Blob/Blob'
 import LinkButton from '../Buttons/LinkButton/LinkButton'
 import { referrer } from './constant'
 import Schedule from './DatePicker/DatePicker'
@@ -27,10 +34,10 @@ import Tweets from './Tweets'
 const ajv = new Ajv({ allErrors: true })
 addFormats(ajv)
 
-const FieldRow = ({ label, value }: { label: string; value: React.ReactNode }) => (
-  <div className="fieldrow">
+const FieldRow = ({ label, value, error, warning }: FieldRowSocialMedia) => (
+  <div className={`fieldrow ${error ? 'fieldrow-error' : ''}`}>
     <span className="label">{label}</span>
-    <span className="value">{value}</span>
+    <span className="value">{error ? warning : value}</span>
   </div>
 )
 
@@ -38,13 +45,14 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
   const { t } = useTranslation()
   const pid = rowData?.row.abstract__pid || 'default-id'
 
+  const [isLoading, setIsLoading] = useState(true)
+  const [tweetFileExist, setTweetFileExist] = useState(false)
   const [tweets, setTweets] = useState<string[]>([])
   const [cover, setCover] = useState<string>('')
   const [frequency, setFrequency] = useState<Frequency>({ timeGap: '-', timeUnit: '-' })
   const [form, setForm] = useState<SocialMediaCampaign>({
     repository_url: `https://github.com/jdh-observer/${pid}`,
     article_url: `https://journalofdigitalhistory.org/en/article/${pid}?${referrer(action, pid)}`,
-    schedule_main: [''],
   })
   const { closeModal } = useFormStore()
 
@@ -64,6 +72,7 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
     const res = await getTweetContent(pid)
     const clean = cleanThreadContent(res?.content)
     setTweets(clean)
+    setTweetFileExist(true)
   }
 
   const getSocialMediaImage = async (pid: string) => {
@@ -108,7 +117,7 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
     }
   }
 
-  const handleChange = (value: string[]) => {
+  const handleSchedule = (value: string[]) => {
     setForm({
       ...(form || {}),
       schedule_main: value,
@@ -116,21 +125,34 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
   }
 
   useEffect(() => {
-    getTweetFileContent(pid)
-    getSocialMediaImage(pid)
-  }, [])
+    // allSettled so one failing file doesn't hide the other
+    Promise.allSettled([getTweetFileContent(pid), getSocialMediaImage(pid)]).finally(() =>
+      setIsLoading(false),
+    )
+  }, [pid])
+
+  if (isLoading) {
+    return (
+      <div className="social-schedule-loading">
+        <Blob />
+      </div>
+    )
+  }
 
   return (
     <form id="social-campaign-form" className="social-campaign-form" onSubmit={handleFormSubmit}>
       <div className="social-schedule-container">
         {' '}
+        <span>{parse(t('socialCampaign.description'))}</span>
         <FieldRow
-          label={`${action}`}
+          label={`${action} account`}
           value={action === 'Bluesky' ? '@jdighist.bsky.social' : 'journalofdigitalhistory'}
         />
         <FieldRow
-          label="Tweet link"
+          label="Tweet link *"
           value={<LinkButton url={`http://github.com/jdh-observer/${pid}/blob/main/tweets.md`} />}
+          error={!tweetFileExist}
+          warning={parse(t('socialCampaign.tweets.notExist'))}
         />
         <FieldRow
           label="Time"
@@ -139,7 +161,7 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
               action={action}
               frequency={frequency}
               numberTweets={tweets.length}
-              onChange={handleChange}
+              onChange={handleSchedule}
             />
           }
         />
@@ -150,19 +172,42 @@ const SocialSchedule = ({ rowData, action, onClose }: SocialScheduleProps) => {
           />
         )}
         <FieldRow
-          label="Tweets"
+          label="Tweets *"
           value={<Tweets action={action} tweets={tweets} errors={errors} />}
+          error={tweets.length === 0}
+          warning={parse(t('socialCampaign.tweets.empty'))}
         />
-        {
-          <div className="social-media-cover-container">
-            {' '}
-            {cover ? (
-              <img src={cover} alt="Social Media Cover" className="social-media-cover-image"></img>
-            ) : (
-              'No social cover image found.'
-            )}
-          </div>
-        }
+        <FieldRow
+          label="Cover *"
+          value={
+            <img src={cover} alt="Social Media Cover" className="social-media-cover-image"></img>
+          }
+          error={!cover}
+          warning={parse(t('socialCampaign.cover.notFound'))}
+        />
+        <FieldRow
+          label="Abstract video"
+          value={
+            <input
+              className="input-abstract-video"
+              name="abstract-video-url"
+              aria-label="Abstract video url"
+              placeholder="Give a url as https://vimeo.com/010101010/0000000"
+              onChange={(e) => {
+                const videoUrl = e.target.value
+                setForm((current) => {
+                  const next = { ...current }
+                  if (videoUrl) {
+                    next.video_url = videoUrl
+                  } else {
+                    delete next.video_url
+                  }
+                  return next
+                })
+              }}
+            />
+          }
+        />
       </div>
     </form>
   )

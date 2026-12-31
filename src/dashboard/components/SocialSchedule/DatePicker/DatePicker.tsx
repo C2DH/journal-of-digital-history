@@ -47,7 +47,7 @@ const createTimeSchedule = (
   frequency: Frequency,
   numberTweets: number,
 ): string[] => {
-  if (!initialTime || !frequency) return ['']
+  if (!initialTime || !frequency) return []
   if (frequency['timeGap'] === '-' || frequency['timeUnit'] === '-') return [initialTime]
   const array: string[] = []
 
